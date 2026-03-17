@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sara ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+  margin-top: 100px;
+}
+
+h1 {
+  font-size: 3em;
+  color: #ff4d88;
+}
+
+#text {
+  font-size: 1.5em;
+  margin: 20px;
+  min-height: 60px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d88;
+  color: white;
+}
+
+.no {
+  background: white;
+  color: #ff4d88;
+  position: absolute;
+}
+
+#choices {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday, Sara ❤️</h1>
+  <div id="text"></div>
+
+  <button onclick="startMessage()">Click Me 💌</button>
+
+  <div id="choices">
+    <p>Do you wanna go back to the night we met? 💫</p>
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 🙄</button>
+  </div>
+
+  <p id="finalMsg"></p>
+</div>
+
+<script>
+// Typing effect
+const message = "Happy birthday... my favorite person 😌\nYou make everything better.\nSo tell me...\nCan we go back to the night we met?";
+let i = 0;
+
+function startMessage() {
+  document.querySelector("button").style.display = "none";
+  typeWriter();
+}
+
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  } else {
+    document.getElementById("choices").style.display = "block";
+  }
+}
+
+// YES clicked
+function yesClicked() {
+  document.getElementById("finalMsg").innerHTML =
+    "I knew you'd say yes 😏❤️";
+}
+
+// NO button runs away
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.top = Math.random() * window.innerHeight + "px";
+  btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+// Floating hearts generator
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
